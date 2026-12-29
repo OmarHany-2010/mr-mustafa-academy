@@ -1,6 +1,6 @@
 # Mr Mustafa Academy
 
-A responsive exam-preparation platform scaffold built with React and Vite.
+A responsive exam-preparation workspace built with React and Vite.
 
 ## Run locally
 \`\`\`bash
@@ -13,21 +13,27 @@ npm run dev
 npm run build
 \`\`\`
 
-## Current milestone
-- Responsive, top-navigation layout inspired by the clean learning-library structure of PrepLira.
-- SAT / ACT / ACT 2 / AP entry points.
-- Interactive sample practice flow with answer checking, explanations, filters, and bookmarks.
-- Vocabulary sample with phonetic spelling and recorded dictionary audio when available.
-- Browser text-to-speech has been removed from the vocabulary listening control. Audio playback uses a recording URL returned by the Free Dictionary API; when no recording is available, the UI shows that clearly instead of substituting an unreliable device voice.
-- Session-only progress indicators.
+## Current interface
+- Homepage with an interactive question preview and exam entry cards.
+- SAT / ACT / ACT 2 / AP practice area with search, section and difficulty filters, answer explanations, and bookmarks.
+- A short timed mini-mock demonstration with results and explanations.
+- A learning library organized into Grammar, Reading, Expression, Strategy, and Math.
+- Rule Lab, Math & Desmos, Resources, and Word Workshop sections.
+- Vocabulary search, topic filters, sample word quiz, saved-word controls, phonetics, and dictionary audio playback when a real recording is available.
+- Responsive top navigation and mobile menu.
 
-## Important data status
-The repository currently contains a small demonstration dataset only. It does **not** yet contain 15,000 verified exam questions or 6,373 vocabulary entries. Those must be imported from sources that explicitly permit reuse, with answer keys, explanations, and media validated. The current layout follows the publicly viewable PrepLira page structure and general visual direction; it is not a pixel-for-pixel copy or a copy of PrepLira's source code or protected assets.
+## Content and integration status
+This is an independently implemented interface inspired by the published page hierarchy and publicly described learning flows of PrepLira. It does not copy PrepLira's source code, private data, protected assets, or full question bank.
 
-## Next engineering steps
-1. Confirm source datasets and reuse permissions.
-2. Implement persistent database and authentication.
-3. Build complete exam / timed-test flows.
-4. Import and validate question and vocabulary datasets.
-5. Compare responsive behavior and refine the experience.
-6. Add automated tests and deploy to Vercel.
+The current repository contains a small **sample** question and vocabulary set. It does not yet contain 15,000+ verified questions, 6,373 vocabulary entries, the full mock-test library, or the complete set of lesson materials. Counts and score estimates are not fabricated. The mini mock is a four-question demo and is not an official SAT/ACT score predictor.
+
+Vocabulary audio is requested from the Free Dictionary API. The app uses audio recordings returned by the dictionary service when available; it does not fall back to browser text-to-speech. When no recording is supplied, the page shows the phonetic guide and an unavailable notice.
+
+Log in / Sign up are currently visual front-end flows only. Authentication, persistent cloud progress, question imports, and review scheduling still need to be connected.
+
+## Next steps
+1. Confirm reusable source data and permissions.
+2. Connect authentication and a persistent database.
+3. Import and validate the complete authorized question and vocabulary datasets.
+4. Build complete timed mock exams and lesson content.
+5. Add automated end-to-end tests and deploy refinements.
