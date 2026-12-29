@@ -1,0 +1,81 @@
+import { useMemo, useState } from 'react';
+import { Activity, ArrowRight, BookOpen, Bookmark, Check, ChevronDown, Clock3, GraduationCap, Headphones, LayoutDashboard, Menu, Search, Settings, Sigma, Sparkles, Target, Trophy, X } from 'lucide-react';
+
+const exams = [
+  { id: 'SAT', name: 'SAT', desc: 'Build skills, practice smarter, and prepare with confidence.', icon: Sigma, tags: ['Math', 'Reading & Writing'], count: 'Practice hub' },
+  { id: 'ACT', name: 'ACT', desc: 'Train across all four ACT sections with focused practice.', icon: Target, tags: ['English', 'Math', 'Reading', 'Science'], count: 'Practice hub' },
+  { id: 'ACT 2', name: 'ACT 2', desc: 'Explore subject-based preparation and focused review.', icon: GraduationCap, tags: ['Math 1', 'Math 2', 'Biology', 'Chemistry'], count: 'Subject hub' },
+  { id: 'AP', name: 'AP', desc: 'Organize your AP preparation by subject and course.', icon: BookOpen, tags: ['Explore subjects'], count: 'Course hub' },
+];
+const initialQuestions = [
+  { id: 1, exam: 'SAT', section: 'Math', topic: 'Algebra', level: 'Easy', prompt: 'If 3x + 5 = 20, what is the value of x?', choices: ['3', '5', '7', '15'], answer: 1, explanation: 'Subtract 5 from both sides: 3x = 15. Divide by 3, so x = 5.' },
+  { id: 2, exam: 'SAT', section: 'Reading & Writing', topic: 'Words in Context', level: 'Medium', prompt: 'In a passage, “the proposal was tentative” most nearly means that it was…', choices: ['certain', 'provisional', 'unpopular', 'detailed'], answer: 1, explanation: 'Tentative means not final or fixed; provisional is the closest match.' },
+  { id: 3, exam: 'ACT', section: 'Math', topic: 'Algebra', level: 'Easy', prompt: 'What is the slope of the line y = 4x − 2?', choices: ['−2', '2', '4', '−4'], answer: 2, explanation: 'In slope-intercept form y = mx + b, the slope is the coefficient m.' },
+  { id: 4, exam: 'ACT', section: 'Science', topic: 'Data Interpretation', level: 'Medium', prompt: 'Which representation is generally most useful for comparing values across categories?', choices: ['Bar graph', 'Flowchart', 'Map key', 'Timeline'], answer: 0, explanation: 'A bar graph makes comparisons among distinct categories easy to see.' },
+];
+const vocab = [
+  { word: 'Abate', type: 'verb', meaning: 'To become less intense or widespread.', example: 'The storm began to abate before sunrise.', ipa: '/əˈbeɪt/' },
+  { word: 'Candid', type: 'adjective', meaning: 'Truthful and straightforward; frank.', example: 'Her candid feedback helped the team improve.', ipa: '/ˈkændɪd/' },
+  { word: 'Diligent', type: 'adjective', meaning: 'Showing careful and persistent effort.', example: 'A diligent review revealed the small error.', ipa: '/ˈdɪlɪdʒənt/' },
+];
+const navItems = [{ label: 'Overview', icon: LayoutDashboard }, { label: 'Practice', icon: BookOpen }, { label: 'Vocabulary', icon: Headphones }, { label: 'My progress', icon: Activity }];
+
+function App() {
+  const [page, setPage] = useState('Overview');
+  const [exam, setExam] = useState('SAT');
+  const [section, setSection] = useState('All sections');
+  const [level, setLevel] = useState('All levels');
+  const [query, setQuery] = useState('');
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [selected, setSelected] = useState({});
+  const [revealed, setRevealed] = useState({});
+  const [bookmarks, setBookmarks] = useState([]);
+  const [savedWords, setSavedWords] = useState([]);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeWord, setActiveWord] = useState(0);
+
+  const filtered = useMemo(() => initialQuestions.filter(q => (exam === 'All' || q.exam === exam) && (section === 'All sections' || q.section === section) && (level === 'All levels' || q.level === level) && (q.prompt + q.topic).toLowerCase().includes(query.toLowerCase())), [exam, section, level, query]);
+  const current = filtered[Math.min(questionIndex, Math.max(0, filtered.length - 1))];
+  const answered = Object.keys(selected).length;
+  const correct = Object.entries(selected).filter(([id, choice]) => initialQuestions.find(q => q.id === Number(id))?.answer === choice).length;
+  const speak = (word) => { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const utterance = new SpeechSynthesisUtterance(word); utterance.lang = 'en-US'; window.speechSynthesis.speak(utterance); } };
+  const go = (name) => { setPage(name); setMobileOpen(false); };
+
+  const Sidebar = () => <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
+    <div className="brand"><div className="brand-mark">M</div><div><b>MR MUSTAFA</b><span>ACADEMY</span></div><button className="icon-btn mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X size={18}/></button></div>
+    <div className="side-label">WORKSPACE</div>
+    <nav>{navItems.map(item => <button key={item.label} className={`nav-link ${page === item.label ? 'active' : ''}`} onClick={() => go(item.label)}><item.icon size={18}/>{item.label}{item.label === 'Practice' && <span className="nav-dot"/>}</button>)}</nav>
+    <div className="side-label exam-label">EXAM PREPARATION</div>
+    <nav>{exams.map(item => <button key={item.id} className={`nav-link ${exam === item.id && page === 'Practice' ? 'active' : ''}`} onClick={() => {setExam(item.id); go('Practice');}}><item.icon size={18}/>{item.name}<ChevronDown className="nav-chevron" size={14}/></button>)}</nav>
+    <div className="sidebar-bottom"><div className="help-card"><div className="help-icon"><Sparkles size={17}/></div><b>Your next step starts here.</b><p>Small, consistent practice makes a difference.</p><button onClick={() => go('Practice')}>Start practicing <ArrowRight size={14}/></button></div><button className="nav-link"><Settings size={18}/>Settings</button><div className="profile"><div className="avatar">MM</div><div><b>Student account</b><span>Personal workspace</span></div><ChevronDown size={16}/></div></div>
+  </aside>;
+
+  return <div className="app-shell">
+    {mobileOpen && <button className="scrim" onClick={() => setMobileOpen(false)} aria-label="Close navigation"/>}
+    <Sidebar/>
+    <main className="main-area">
+      <header className="topbar"><div className="top-left"><button className="icon-btn menu-btn" onClick={() => setMobileOpen(true)} aria-label="Open menu"><Menu/></button><span className="breadcrumb">Workspace <span>/</span> {page}</span></div><div className="top-actions"><div className="today-pill"><span className="status-dot"/> Your learning space</div><div className="avatar small">MM</div></div></header>
+      <div className="page-wrap">
+        {page === 'Overview' && <><section className="welcome-row"><div><div className="eyebrow"><span/> YOUR PREPARATION, ORGANIZED</div><h1>Make every study session <em>count.</em></h1><p className="lead">Welcome to Mr Mustafa Academy. Choose an exam, focus on a skill, and keep moving forward.</p></div><div className="welcome-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="art-center"><GraduationCap size={42}/></div><span className="art-star star-one">✳</span><span className="art-star star-two">✦</span></div></section>
+        <section className="stats-grid"><Stat icon={Target} label="Questions answered" value={answered.toString()} note="In this session"/><Stat icon={Trophy} label="Correct answers" value={correct.toString()} note="Keep building momentum"/><Stat icon={Clock3} label="Study streak" value="—" note="Connect an account to track this"/></section>
+        <div className="section-heading"><div><span className="eyebrow">CHOOSE YOUR PATH</span><h2>Explore exam preparation</h2></div><button className="text-btn" onClick={() => go('Practice')}>View practice <ArrowRight size={16}/></button></div>
+        <section className="exam-grid">{exams.map(item => <button className="exam-card" key={item.id} onClick={() => {setExam(item.id); go('Practice');}}><div className="exam-card-top"><div className="exam-icon"><item.icon size={21}/></div><span className="card-arrow"><ArrowRight size={17}/></span></div><h3>{item.name}</h3><p>{item.desc}</p><div className="tag-row">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="card-footer"><span>{item.count}</span><span>Explore <ArrowRight size={14}/></span></div></button>)}</section>
+        <section className="bottom-grid"><div className="panel continue-panel"><div className="panel-title"><div><span className="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h3>Ready for a quick practice?</h3></div><div className="soft-icon"><BookOpen size={19}/></div></div><p>Try a short set of questions and review each explanation as you go.</p><button className="primary-btn" onClick={() => go('Practice')}>Go to practice <ArrowRight size={16}/></button></div><div className="panel vocab-panel"><div className="panel-title"><div><span className="eyebrow">BUILD YOUR WORD POWER</span><h3>Vocabulary corner</h3></div><div className="soft-icon"><Headphones size={19}/></div></div><p>Explore useful academic words and hear how they are pronounced.</p><button className="secondary-btn" onClick={() => go('Vocabulary')}>Explore vocabulary <ArrowRight size={16}/></button></div></section></>}
+
+        {page === 'Practice' && <><div className="page-intro"><div className="eyebrow"><span/> PRACTICE LIBRARY</div><h1>Practice with <em>purpose.</em></h1><p className="lead">Choose a section, find a skill, and learn from every answer.</p></div><div className="filter-bar"><div className="exam-tabs">{['SAT','ACT','ACT 2','AP','All'].map(e => <button key={e} className={exam === e || (e === 'All' && exam === 'All') ? 'selected' : ''} onClick={() => {setExam(e);setQuestionIndex(0);}}>{e}</button>)}</div><div className="filters"><label><Search size={16}/><input placeholder="Search questions..." value={query} onChange={e => {setQuery(e.target.value);setQuestionIndex(0);}}/></label><select value={section} onChange={e => {setSection(e.target.value);setQuestionIndex(0);}}><option>All sections</option>{['Math','Reading & Writing','English','Reading','Science'].map(s => <option>{s}</option>)}</select><select value={level} onChange={e => {setLevel(e.target.value);setQuestionIndex(0);}}><option>All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div></div>
+        <div className="practice-layout"><section className="question-panel"><div className="question-top"><div><span className="eyebrow">{current ? current.exam + ' · ' + current.section : 'QUESTION BANK'}</span><h2>{current ? current.topic : 'No questions found'}</h2></div>{current && <button className={`icon-btn bookmark-btn ${bookmarks.includes(current.id) ? 'bookmarked' : ''}`} onClick={() => setBookmarks(v => v.includes(current.id) ? v.filter(x => x !== current.id) : [...v,current.id])} aria-label="Bookmark question"><Bookmark size={18}/></button>}</div>
+        {current ? <><div className="question-meta"><span>{current.level}</span><span>Question {questionIndex + 1} of {filtered.length}</span></div><p className="question-prompt">{current.prompt}</p><div className="answer-list">{current.choices.map((choice,i) => <button key={choice} className={`answer-choice ${selected[current.id] === i ? 'chosen' : ''} ${revealed[current.id] && i === current.answer ? 'right' : ''} ${revealed[current.id] && selected[current.id] === i && i !== current.answer ? 'wrong' : ''}`} onClick={() => !revealed[current.id] && setSelected(v => ({...v,[current.id]:i}))}><span className="choice-letter">{String.fromCharCode(65+i)}</span>{choice}{revealed[current.id] && i === current.answer && <Check size={17}/>}</button>)}</div>
+        {revealed[current.id] && <div className="explanation"><b>{selected[current.id] === current.answer ? 'Correct — well done!' : 'Review the explanation'}</b><p>{current.explanation}</p></div>}
+        <div className="question-actions"><button className="secondary-btn" disabled={questionIndex === 0} onClick={() => setQuestionIndex(i => i-1)}>Previous</button><div>{!revealed[current.id] ? <button className="primary-btn" disabled={selected[current.id] === undefined} onClick={() => setRevealed(v => ({...v,[current.id]:true}))}>Check answer <Check size={16}/></button> : <button className="primary-btn" onClick={() => setQuestionIndex(i => Math.min(i+1,filtered.length-1))}>Next question <ArrowRight size={16}/></button>}</div></div></> : <p className="empty-state">Try changing your filters or search terms. More questions can be added to the academy bank as source data becomes available.</p>}</section>
+        <aside className="practice-aside"><div className="panel progress-panel"><span className="eyebrow">THIS SESSION</span><h3>Your progress</h3><div className="progress-ring"><div><b>{answered}</b><span>answered</span></div></div><div className="mini-stat"><span>Correct answers</span><b>{correct}</b></div><div className="mini-stat"><span>Bookmarked</span><b>{bookmarks.length}</b></div></div><div className="panel tip-panel"><div className="soft-icon"><Sparkles size={18}/></div><b>Learn actively</b><p>Take a moment to understand why an answer is correct before moving on.</p></div></aside></div></>}
+
+        {page === 'Vocabulary' && <><div className="page-intro"><div className="eyebrow"><span/> VOCABULARY STUDIO</div><h1>Words worth <em>knowing.</em></h1><p className="lead">Build a stronger academic vocabulary, one word at a time.</p></div><div className="vocab-layout"><section className="word-list panel"><div className="list-heading"><h3>Word collection</h3><span>{vocab.length} sample entries</span></div>{vocab.map((v,i) => <button className={`word-row ${activeWord === i ? 'active' : ''}`} onClick={() => setActiveWord(i)} key={v.word}><div><b>{v.word}</b><span>{v.type}</span></div><ArrowRight size={16}/></button>)}</section><section className="word-detail panel">{vocab[activeWord] && <><div className="word-detail-top"><span className="eyebrow">WORD PROFILE</span><button className={`icon-btn ${savedWords.includes(vocab[activeWord].word) ? 'bookmarked' : ''}`} onClick={() => setSavedWords(v => v.includes(vocab[activeWord].word) ? v.filter(w => w !== vocab[activeWord].word) : [...v,vocab[activeWord].word])}><Bookmark size={18}/></button></div><h2>{vocab[activeWord].word}</h2><div className="pronunciation"><span>{vocab[activeWord].ipa}</span><button className="sound-btn" onClick={() => speak(vocab[activeWord].word)}><Headphones size={16}/> Listen</button></div><span className="part-of-speech">{vocab[activeWord].type}</span><h4>Meaning</h4><p>{vocab[activeWord].meaning}</p><h4>Example</h4><blockquote>{vocab[activeWord].example}</blockquote><div className="vocab-note"><Sparkles size={17}/> Pronunciation uses your device's available English voice.</div></>}</section></div></>}
+
+        {page === 'My progress' && <><div className="page-intro"><div className="eyebrow"><span/> LEARNING ANALYTICS</div><h1>Your progress, <em>at a glance.</em></h1><p className="lead">A simple view of the work you've completed in this browser session.</p></div><section className="stats-grid"><Stat icon={Target} label="Questions answered" value={answered.toString()} note="This session"/><Stat icon={Trophy} label="Correct answers" value={correct.toString()} note="This session"/><Stat icon={Bookmark} label="Saved questions" value={bookmarks.length.toString()} note="Bookmarked for review"/></section><div className="panel progress-detail"><h3>Keep your momentum</h3><p>Your activity will appear here as you practice. Account-based history and cross-device progress can be connected when authentication and database services are configured.</p><button className="primary-btn" onClick={() => go('Practice')}>Continue practicing <ArrowRight size={16}/></button></div></>}
+      </div><footer className="footer"><span>© {new Date().getFullYear()} Mr Mustafa Academy</span><span>Learn with focus. Improve with purpose.</span></footer>
+    </main>
+  </div>;
+}
+
+function Stat({icon: Icon, label, value, note}) { return <div className="stat-card"><div className="stat-icon"><Icon size={18}/></div><div className="stat-value">{value}</div><div className="stat-label">{label}</div><div className="stat-note">{note}</div></div>; }
+export default App;
