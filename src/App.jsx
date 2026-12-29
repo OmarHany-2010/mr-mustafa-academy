@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight, ArrowLeft, Bookmark, BookmarkCheck, BookOpen, BookOpenCheck,
   Check, ChevronDown, Clock3, GraduationCap, Headphones, LogIn, Menu,
-  Search, Sparkles, Target, Trophy, UserPlus, Volume2, X, ChartNoAxesColumnIncreasing,
+  Search, Sparkles, Target, Trophy, UserPlus, Volume2, X, BarChart3,
   FileText, Calculator, CircleHelp, RotateCcw, Play, Pause, ListChecks
 } from 'lucide-react';
 
@@ -16,7 +16,7 @@ const EXAMS = [
 const QUESTIONS = [
   { id: 1, exam: 'SAT', section: 'Math', topic: 'Linear equations', level: 'Easy', prompt: 'If 3x + 5 = 20, what is the value of x?', choices: ['3', '5', '7', '15'], answer: 1, explanation: 'Subtract 5 from both sides to get 3x = 15. Divide both sides by 3, so x = 5.' },
   { id: 2, exam: 'SAT', section: 'Reading & Writing', topic: 'Words in context', level: 'Medium', prompt: 'In a passage, the word “tentative” most nearly means…', choices: ['certain', 'provisional', 'unpopular', 'detailed'], answer: 1, explanation: 'Tentative means not final or fixed. Provisional is the closest choice.' },
-  { id: 3, exam: 'SAT', section: 'Math', topic: 'Functions', level: 'Medium', prompt: 'For f(x) = 2x + 7, what is the value of f(4)?', choices: ['11', '14', '15', '18'], answer: 3, explanation: 'Substitute 4 for x: f(4) = 2(4) + 7 = 15. The correct value is 15.' },
+  { id: 3, exam: 'SAT', section: 'Math', topic: 'Functions', level: 'Medium', prompt: 'For f(x) = 2x + 7, what is the value of f(4)?', choices: ['11', '14', '15', '18'], answer: 2, explanation: 'Substitute 4 for x: f(4) = 2(4) + 7 = 15.' },
   { id: 4, exam: 'ACT', section: 'Math', topic: 'Linear functions', level: 'Easy', prompt: 'What is the slope of the line y = 4x − 2?', choices: ['−2', '2', '4', '−4'], answer: 2, explanation: 'In slope-intercept form y = mx + b, the slope is the coefficient of x, which is 4.' },
   { id: 5, exam: 'ACT', section: 'Science', topic: 'Data interpretation', level: 'Medium', prompt: 'Which graph is generally most useful for comparing values across separate categories?', choices: ['Bar graph', 'Flowchart', 'Map key', 'Timeline'], answer: 0, explanation: 'A bar graph makes comparisons among distinct categories easy to see.' },
   { id: 6, exam: 'SAT', section: 'Reading & Writing', topic: 'Sentence boundaries', level: 'Easy', prompt: 'Which choice correctly completes the sentence? The evidence was incomplete, _____ the researchers delayed their conclusion.', choices: ['however', 'so', 'for example', 'meanwhile'], answer: 1, explanation: 'The second clause gives the result of the incomplete evidence, so “so” expresses the logical relationship.' },
