@@ -292,7 +292,7 @@ function HostLogin({ password, setPassword, error, loading, onSubmit }) {
             {loading ? 'Checking…' : 'Open host dashboard'} <ArrowRight size={16}/>
           </button>
         </form>
-        <a href="/matrices-homework" className="mma-host-back"><ArrowLeft size={14}/> Back to the student page</a>
+        <a href="/" className="mma-host-back"><ArrowLeft size={14}/> Back to the student page</a>
       </section>
     </main>
   );
@@ -576,7 +576,7 @@ export default function MatricesHomework() {
         {mode === 'review' && result ? (
           <>
             <ResultBanner result={result} reason={finishReason}/>
-            <div className="mma-review-toolbar"><div><b>Your answer review</b><span>Correct answers, missed questions and explanations.</span></div><a href="/matrices-homework"><RotateCcw size={14}/> New attempt</a></div>
+            <div className="mma-review-toolbar"><div><b>Your answer review</b><span>Correct answers, missed questions and explanations.</span></div><a href="/"><RotateCcw size={14}/> New attempt</a></div>
           </>
         ) : (
           <>
@@ -609,7 +609,7 @@ export default function MatricesHomework() {
           <div className="mma-submit-bar"><div><b>{answeredCount} of {questions.length} answered</b><span>Check your choices before submitting.</span></div><button className="mma-primary-button" onClick={submitManually}>Submit assessment <ArrowRight size={16}/></button></div>
         )}
         {mode === 'review' && (
-          <div className="mma-review-end"><FileCheck2 size={22}/><div><b>That’s the end of your review.</b><span>You can return to the assessment page to start a new attempt.</span></div><a className="mma-primary-button" href="/matrices-homework">Start again <RotateCcw size={14}/></a></div>
+          <div className="mma-review-end"><FileCheck2 size={22}/><div><b>That’s the end of your review.</b><span>You can return to the assessment page to start a new attempt.</span></div><a className="mma-primary-button" href="/">Start again <RotateCcw size={14}/></a></div>
         )}
       </main>
       <footer className="mma-footer"><span>MR MUSTAFA ACADEMY</span><span>{mode === 'review' ? 'Review completed' : 'Candidate: ' + studentName}</span></footer>
