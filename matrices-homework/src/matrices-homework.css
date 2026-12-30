@@ -830,3 +830,12 @@ body {
   .mma-primary-button,.mma-option,.mma-question-card { transition:none !important; }
   .mma-primary-button::after { display:none; }
 }
+
+
+/* Persistent-result review actions */
+.mma-review-toolbar>button {
+  display:inline-flex; align-items:center; gap:7px; border:0; background:transparent;
+  color:#8cddf0; font:inherit; font-size:12px; font-weight:700; cursor:pointer;
+}
+.mma-review-toolbar>button:hover { color:#dffaff; }
+.mma-review-end>button { cursor:pointer; font:inherit; }
