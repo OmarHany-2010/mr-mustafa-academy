@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/matrices-homework", "destination": "/index.html" },
-    { "source": "/host", "destination": "/index.html" }
-  ]
-}
