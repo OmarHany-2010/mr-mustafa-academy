@@ -8,6 +8,7 @@ import './matrices-homework.css';
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || '';
 const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
 const HOST_SESSION_KEY = 'mma-matrices-host-session';
+const STUDENT_RESULT_KEY = 'mma-matrices-last-result-v1';
 const TOTAL_SECONDS = 30 * 60;
 
 function MathAtmosphere() {
@@ -382,6 +383,7 @@ export default function MatricesHomework() {
   const studentNameRef = useRef('');
   const startedAtRef = useRef(null);
   const submittingRef = useRef(false);
+  const restoredAttemptRef = useRef(false);
 
   useEffect(() => { answersRef.current = answers; }, [answers]);
   useEffect(() => { studentNameRef.current = studentName; }, [studentName]);
@@ -404,6 +406,31 @@ export default function MatricesHomework() {
   useEffect(() => {
     if (!initialHostRoute) loadQuestions();
   }, [initialHostRoute, loadQuestions]);
+
+  // Restore the latest completed attempt on this browser after the question set loads.
+  useEffect(() => {
+    if (initialHostRoute || questions.length !== 13 || restoredAttemptRef.current) return;
+    restoredAttemptRef.current = true;
+    try {
+      const raw = localStorage.getItem(STUDENT_RESULT_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || !saved.result || !Array.isArray(saved.result.review) || saved.result.review.length !== 13) return;
+      const restoredAnswers = {};
+      saved.result.review.forEach((item) => {
+        if (Number.isInteger(item.selectedIndex)) restoredAnswers[item.questionId] = item.selectedIndex;
+      });
+      setStudentName(saved.studentName || '');
+      studentNameRef.current = saved.studentName || '';
+      setAnswers(restoredAnswers);
+      answersRef.current = restoredAnswers;
+      setResult(saved.result);
+      setFinishReason(saved.finishReason || 'manual');
+      setMode('review');
+    } catch {
+      localStorage.removeItem(STUDENT_RESULT_KEY);
+    }
+  }, [initialHostRoute, questions]);
 
   const loadHostResults = useCallback(async (token) => {
     setAttemptsLoading(true);
@@ -460,6 +487,11 @@ export default function MatricesHomework() {
         finishReason: reason
       });
       setResult(data);
+      try {
+        localStorage.setItem(STUDENT_RESULT_KEY, JSON.stringify({ studentName: studentNameRef.current, result: data, finishReason: reason, savedAt: new Date().toISOString() }));
+      } catch (storageError) {
+        // The server still stores the attempt if browser storage is unavailable.
+      }
       setMode('review');
     } catch (error) {
       setSubmitError(error.message || 'Your answers could not be saved.');
@@ -491,6 +523,8 @@ export default function MatricesHomework() {
       return;
     }
     setNameError('');
+    localStorage.removeItem(STUDENT_RESULT_KEY);
+    restoredAttemptRef.current = true;
     setAnswers({});
     answersRef.current = {};
     setResult(null);
@@ -501,6 +535,18 @@ export default function MatricesHomework() {
     setDeadline(Date.now() + TOTAL_SECONDS * 1000);
     setFinishReason('manual');
     setMode('exam');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+
+  const startNewAttempt = () => {
+    localStorage.removeItem(STUDENT_RESULT_KEY);
+    setResult(null);
+    setAnswers({});
+    answersRef.current = {};
+    setStudentName('');
+    studentNameRef.current = '';
+    setFinishReason('manual');
+    setMode('entry');
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -576,7 +622,7 @@ export default function MatricesHomework() {
         {mode === 'review' && result ? (
           <>
             <ResultBanner result={result} reason={finishReason}/>
-            <div className="mma-review-toolbar"><div><b>Your answer review</b><span>Correct answers, missed questions and explanations.</span></div><a href="/"><RotateCcw size={14}/> New attempt</a></div>
+            <div className="mma-review-toolbar"><div><b>Your answer review</b><span>Correct answers, missed questions and explanations.</span></div><button type="button" onClick={startNewAttempt}><RotateCcw size={14}/> New attempt</button></div>
           </>
         ) : (
           <>
@@ -609,7 +655,7 @@ export default function MatricesHomework() {
           <div className="mma-submit-bar"><div><b>{answeredCount} of {questions.length} answered</b><span>Check your choices before submitting.</span></div><button className="mma-primary-button" onClick={submitManually}>Submit assessment <ArrowRight size={16}/></button></div>
         )}
         {mode === 'review' && (
-          <div className="mma-review-end"><FileCheck2 size={22}/><div><b>That’s the end of your review.</b><span>You can return to the assessment page to start a new attempt.</span></div><a className="mma-primary-button" href="/">Start again <RotateCcw size={14}/></a></div>
+          <div className="mma-review-end"><FileCheck2 size={22}/><div><b>That’s the end of your review.</b><span>You can return to the assessment page to start a new attempt.</span></div><button type="button" className="mma-primary-button" onClick={startNewAttempt}>Start again <RotateCcw size={14}/></button></div>
         )}
       </main>
       <footer className="mma-footer"><span>MR MUSTAFA ACADEMY</span><span>{mode === 'review' ? 'Review completed' : 'Candidate: ' + studentName}</span></footer>
