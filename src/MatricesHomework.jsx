@@ -10,6 +10,15 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
 const HOST_SESSION_KEY = 'mma-matrices-host-session';
 const TOTAL_SECONDS = 30 * 60;
 
+function MathAtmosphere() {
+  const symbols = ['π', '∑', '√x', 'x²', '∫', 'Δ', '∞', 'f(x)', 'a²+b²', 'θ', '÷', 'Σ'];
+  return (
+    <div className="mma-math-atmosphere" aria-hidden="true">
+      {symbols.map((symbol, index) => <span key={index}>{symbol}</span>)}
+    </div>
+  );
+}
+
 async function callAssessmentApi(payload, hostToken) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     throw new Error('The assessment database has not been connected yet.');
@@ -175,7 +184,7 @@ function AcademyBrand({ home = false }) {
 
 function StudentEntry({ studentName, setStudentName, error, onStart, loading }) {
   return (
-    <main className="mma-entry-page">
+    <main className="mma-entry-page">\n      <MathAtmosphere />
       <div className="mma-entry-header">
         <AcademyBrand />
         <span className="mma-entry-status"><ShieldCheck size={14}/> TIMED PRACTICE</span>
@@ -268,7 +277,7 @@ function ResultBanner({ result, reason }) {
 
 function HostLogin({ password, setPassword, error, loading, onSubmit }) {
   return (
-    <main className="mma-host-page">
+    <main className="mma-host-page">\n      <MathAtmosphere />
       <div className="mma-host-top"><AcademyBrand/><span><LockKeyhole size={14}/> PRIVATE AREA</span></div>
       <section className="mma-host-login-card">
         <div className="mma-host-lock"><LockKeyhole size={22}/></div>
@@ -297,7 +306,7 @@ function HostDashboard({ attempts, loading, error, onReload, onLogout }) {
   const best = attempts.length ? Math.max(...attempts.map((item) => Number(item.score || 0))) : 0;
 
   return (
-    <main className="mma-host-page mma-dashboard-page">
+    <main className="mma-host-page mma-dashboard-page">\n      <MathAtmosphere />
       <div className="mma-host-top"><AcademyBrand/><div className="mma-host-top-actions"><span><ShieldCheck size={14}/> HOST DASHBOARD</span><button onClick={onLogout}><LogOut size={14}/> Sign out</button></div></div>
       <section className="mma-host-content">
         <div className="mma-host-heading">
@@ -545,23 +554,23 @@ export default function MatricesHomework() {
     return <HostDashboard attempts={attempts} loading={attemptsLoading} error={attemptsError} onReload={() => loadHostResults(hostToken)} onLogout={logoutHost}/>;
   }
   if (mode === 'submitting') {
-    return <main className="mma-message-page"><div className="mma-message-card"><div className="mma-loading-spinner"/><h1>Submitting your work.</h1><p>Your answers are being marked and saved securely.</p></div></main>;
+    return <main className="mma-message-page"><MathAtmosphere /><div className="mma-message-card"><div className="mma-loading-spinner"/><h1>Submitting your work.</h1><p>Your answers are being marked and saved securely.</p></div></main>;
   }
   if (mode === 'save-error') {
-    return <main className="mma-message-page"><div className="mma-message-card"><div className="mma-error-symbol"><XCircle size={25}/></div><h1>We couldn’t save that attempt.</h1><p>{submitError}</p><button className="mma-primary-button" onClick={() => { submittingRef.current = false; finishExam(finishReason); }}>Try saving again <RotateCcw size={15}/></button></div></main>;
+    return <main className="mma-message-page"><MathAtmosphere /><div className="mma-message-card"><div className="mma-error-symbol"><XCircle size={25}/></div><h1>We couldn’t save that attempt.</h1><p>{submitError}</p><button className="mma-primary-button" onClick={() => { submittingRef.current = false; finishExam(finishReason); }}>Try saving again <RotateCcw size={15}/></button></div></main>;
   }
   if (mode === 'entry') {
     return <StudentEntry studentName={studentName} setStudentName={(value) => { setStudentName(value); setNameError(''); }} error={nameError || loadError} onStart={startExam} loading={loadingQuestions}/>;
   }
   if (loadingQuestions && questions.length === 0) {
-    return <main className="mma-message-page"><div className="mma-message-card"><div className="mma-loading-spinner"/><h1>Preparing the assessment.</h1><p>Loading the question set for Mr Mustafa Academy.</p></div></main>;
+    return <main className="mma-message-page"><MathAtmosphere /><div className="mma-message-card"><div className="mma-loading-spinner"/><h1>Preparing the assessment.</h1><p>Loading the question set for Mr Mustafa Academy.</p></div></main>;
   }
   if (loadError && questions.length === 0) {
-    return <main className="mma-message-page"><div className="mma-message-card"><div className="mma-error-symbol"><XCircle size={25}/></div><h1>Questions are unavailable.</h1><p>{loadError}</p><button className="mma-primary-button" onClick={loadQuestions}>Try again <RotateCcw size={15}/></button></div></main>;
+    return <main className="mma-message-page"><MathAtmosphere /><div className="mma-message-card"><div className="mma-error-symbol"><XCircle size={25}/></div><h1>Questions are unavailable.</h1><p>{loadError}</p><button className="mma-primary-button" onClick={loadQuestions}>Try again <RotateCcw size={15}/></button></div></main>;
   }
 
   return (
-    <div className="mma-assessment-shell">
+    <div className="mma-assessment-shell">\n      <MathAtmosphere />
       <ExamHeader studentName={studentName} secondsLeft={secondsLeft} answeredCount={answeredCount} total={questions.length}/>
       <main className="mma-assessment-content">
         {mode === 'review' && result ? (
