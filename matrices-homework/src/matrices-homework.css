@@ -1,3 +1,20 @@
+/* Full-viewport canvas: remove the browser's default white page gutter. */
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+html, body {
+  background: #080d1d;
+}
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+#root { min-height: 100vh; }
+*, *::before, *::after { box-sizing: border-box; }
+
 :root {
   --mma-ink: #25322a;
   --mma-muted: #78847b;
