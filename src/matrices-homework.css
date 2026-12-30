@@ -326,3 +326,490 @@
   .mma-exam-introduction>div:last-child { min-width:44px; padding-left:7px; }
   .mma-result-main>i { display:none; }
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   MOTION THEME — immersive, modern mathematics workspace
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --mma-ink: #f2f5ff;
+  --mma-muted: #9ba9c8;
+  --mma-soft: #111a32;
+  --mma-paper: #080d1d;
+  --mma-line: rgba(158, 180, 232, .15);
+  --mma-green: #8a7bff;
+  --mma-green-dark: #6a5cf0;
+  --mma-green-pale: rgba(130, 117, 255, .13);
+  --mma-red: #ff7e91;
+  --mma-red-pale: rgba(255, 126, 145, .10);
+  --mma-shadow: 0 24px 80px rgba(0, 0, 0, .34);
+  --mma-cyan: #50d7f1;
+  --mma-violet: #a78bfa;
+}
+
+.mma-entry-page,.mma-host-page,.mma-assessment-shell,.mma-message-page {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#edf2ff;
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(68,91,205,.20), transparent 36%),
+    radial-gradient(ellipse at 86% 20%, rgba(117,61,203,.19), transparent 36%),
+    radial-gradient(ellipse at 70% 88%, rgba(28,145,183,.12), transparent 40%),
+    #080d1d;
+}
+.mma-entry-page::before,.mma-host-page::before,.mma-assessment-shell::before,.mma-message-page::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.24;
+  background-image:
+    linear-gradient(rgba(153,174,230,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(153,174,230,.055) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(to bottom, black 0%, rgba(0,0,0,.55) 65%, transparent 100%);
+}
+.mma-entry-page > :not(.mma-math-atmosphere),
+.mma-host-page > :not(.mma-math-atmosphere),
+.mma-assessment-shell > :not(.mma-math-atmosphere),
+.mma-message-page > :not(.mma-math-atmosphere) {
+  position:relative;
+  z-index:2;
+}
+.mma-math-atmosphere {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  contain:strict;
+  user-select:none;
+}
+.mma-math-atmosphere::before,
+.mma-math-atmosphere::after {
+  content:"";
+  position:absolute;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  filter:blur(90px);
+  opacity:.19;
+  animation:mma-aurora-drift 18s ease-in-out infinite alternate;
+}
+.mma-math-atmosphere::before {
+  left:-150px; top:13%;
+  background:radial-gradient(circle, #526bff 0%, transparent 69%);
+}
+.mma-math-atmosphere::after {
+  right:-150px; bottom:0;
+  background:radial-gradient(circle, #13c7df 0%, transparent 69%);
+  animation-delay:-8s;
+}
+.mma-math-atmosphere span {
+  position:absolute;
+  display:block;
+  color:rgba(162,181,255,.23);
+  font:600 clamp(16px,2vw,28px) 'DM Sans',sans-serif;
+  letter-spacing:-.6px;
+  text-shadow:0 0 22px rgba(115,139,255,.22);
+  white-space:nowrap;
+  animation:mma-math-float 15s ease-in-out infinite;
+}
+.mma-math-atmosphere span:nth-child(1) { left:7%; top:18%; animation-duration:18s; }
+.mma-math-atmosphere span:nth-child(2) { left:23%; top:74%; font-size:31px; animation-duration:21s; animation-delay:-7s; }
+.mma-math-atmosphere span:nth-child(3) { left:47%; top:11%; animation-duration:17s; animation-delay:-3s; }
+.mma-math-atmosphere span:nth-child(4) { left:73%; top:23%; font-size:21px; animation-duration:20s; animation-delay:-11s; }
+.mma-math-atmosphere span:nth-child(5) { left:87%; top:67%; font-size:34px; animation-duration:23s; animation-delay:-4s; }
+.mma-math-atmosphere span:nth-child(6) { left:58%; top:83%; animation-duration:19s; animation-delay:-9s; }
+.mma-math-atmosphere span:nth-child(7) { left:34%; top:36%; font-size:35px; animation-duration:25s; animation-delay:-13s; }
+.mma-math-atmosphere span:nth-child(8) { left:80%; top:47%; font-size:17px; animation-duration:16s; animation-delay:-2s; }
+.mma-math-atmosphere span:nth-child(9) { left:8%; top:86%; font-size:17px; animation-duration:22s; animation-delay:-15s; }
+.mma-math-atmosphere span:nth-child(10) { left:62%; top:29%; font-size:22px; animation-duration:19s; animation-delay:-6s; }
+.mma-math-atmosphere span:nth-child(11) { left:41%; top:91%; font-size:26px; animation-duration:24s; animation-delay:-10s; }
+.mma-math-atmosphere span:nth-child(12) { left:94%; top:10%; font-size:22px; animation-duration:20s; animation-delay:-12s; }
+
+@keyframes mma-math-float {
+  0%,100% { transform:translate3d(0,0,0) rotate(-5deg); opacity:.35; }
+  50% { transform:translate3d(14px,-28px,0) rotate(6deg); opacity:.85; }
+}
+@keyframes mma-aurora-drift {
+  from { transform:translate3d(0,0,0) scale(.85); }
+  to { transform:translate3d(95px,-60px,0) scale(1.2); }
+}
+
+.mma-brand { color:#f5f7ff; }
+.mma-brand-mark {
+  background:linear-gradient(145deg,#8291ff,#6f57e9 60%,#347fcd);
+  box-shadow:0 7px 24px rgba(110,101,245,.30), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.mma-brand b { color:#eff2ff; }
+.mma-brand small { color:#80dced; }
+.mma-entry-header,.mma-host-top {
+  border-bottom-color:rgba(171,189,243,.14);
+}
+.mma-entry-status,.mma-host-top>span,.mma-host-top-actions>span { color:#8fa1c6; }
+.mma-entry-status svg,.mma-host-top>span svg,.mma-host-top-actions>span svg { color:var(--mma-cyan); }
+.mma-eyebrow,.mma-entry-overline { color:#91a2cf; }
+.mma-entry-overline { font:750 9px Manrope,sans-serif; letter-spacing:1.8px; }
+.mma-entry-copy h1,.mma-host-heading h1 {
+  color:#f4f6ff;
+  text-shadow:0 12px 40px rgba(74,91,200,.20);
+}
+.mma-entry-copy h1 em,.mma-host-heading h1 em {
+  background:linear-gradient(100deg,#72dcf4 0%,#8e8cff 52%,#c5a3ff 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.mma-entry-description,.mma-entry-card>p,.mma-host-login-card>p {
+  color:#a7b3ce;
+}
+.mma-entry-stats { border-color:rgba(174,190,239,.15); }
+.mma-entry-stats>div { border-left-color:rgba(174,190,239,.14); }
+.mma-entry-stats b { color:#f1f4ff; }
+.mma-entry-stats span { color:#8d9cbd; }
+.mma-entry-note>span {
+  border-color:rgba(87,207,229,.23);
+  background:rgba(53,169,202,.10);
+  color:#62d8ed;
+}
+.mma-entry-note b { color:#dfe8ff; }
+.mma-entry-note small { color:#96a5c2; }
+.mma-entry-card,.mma-host-login-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(158,180,239,.22);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(24,34,65,.93),rgba(14,22,44,.94));
+  box-shadow:0 25px 85px rgba(0,0,0,.33), inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(18px);
+}
+.mma-entry-card::before,.mma-host-login-card::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#53d9ed 22%,#9382ff 65%,transparent);
+  opacity:.85;
+}
+.mma-card-kicker { color:#91a4cd; }
+.mma-card-kicker small { color:#7183a8; }
+.mma-entry-card h2,.mma-host-login-card h1 { color:#f2f5ff; }
+.mma-entry-card label,.mma-host-login-card label { color:#d4def4; }
+.mma-entry-card input,.mma-host-login-card input {
+  border-color:rgba(158,180,239,.22);
+  border-radius:7px;
+  background:rgba(5,11,28,.48);
+  color:#f3f6ff;
+  box-shadow:inset 0 1px 4px rgba(0,0,0,.15);
+}
+.mma-entry-card input::placeholder,.mma-host-login-card input::placeholder { color:#7181a2; }
+.mma-entry-card input:focus,.mma-host-login-card input:focus {
+  border-color:#68cfe8;
+  box-shadow:0 0 0 3px rgba(75,196,224,.12),0 0 22px rgba(72,180,222,.10);
+}
+.mma-field-help { color:#8293b5; }
+.mma-field-error { color:#ff9aab; }
+.mma-primary-button {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(155,162,255,.64);
+  border-radius:7px;
+  background:linear-gradient(105deg,#4e67db 0%,#7659e7 54%,#9a65e8 100%);
+  color:#fff;
+  box-shadow:0 8px 24px rgba(94,91,230,.24),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+.mma-primary-button::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 48%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .65s ease;
+}
+.mma-primary-button:hover {
+  background:linear-gradient(105deg,#5c76ed 0%,#8368f2 54%,#a777f4 100%);
+  border-color:#a9a5ff;
+  box-shadow:0 10px 32px rgba(107,98,242,.38),0 0 22px rgba(87,201,235,.13);
+  filter:saturate(1.12);
+}
+.mma-primary-button:hover::after { transform:translateX(120%); }
+.mma-primary-button:active { transform:translateY(1px) scale(.99); }
+.mma-start-button { min-height:49px; font-size:11px; letter-spacing:.1px; }
+.mma-card-footer { border-top-color:rgba(163,180,229,.13); color:#8999b7; }
+.mma-card-footer svg { color:#54cce4; }
+.mma-footer { border-top-color:rgba(164,183,237,.12); color:#7888aa; }
+.mma-footer span:first-child { color:#99abd1; }
+
+.mma-assessment-shell { background-color:#080d1d; }
+.mma-exam-header {
+  border-bottom-color:rgba(163,183,236,.14);
+  background:rgba(9,15,33,.87);
+  box-shadow:0 8px 30px rgba(0,0,0,.20);
+  backdrop-filter:blur(18px);
+}
+.mma-header-progress { color:#c0cce4; }
+.mma-progress-track { background:rgba(151,169,219,.17); }
+.mma-progress-track span { background:linear-gradient(90deg,#5c7dff,#5edaf0); box-shadow:0 0 12px rgba(94,218,240,.45); }
+.mma-header-progress small { color:#8495b9; }
+.mma-clock {
+  border-color:rgba(99,208,232,.24);
+  background:rgba(54,174,203,.08);
+  color:#83e4f4;
+  box-shadow:0 0 18px rgba(62,197,225,.06);
+}
+.mma-clock b { color:#edfbff; }
+.mma-clock small { color:#8196b8; }
+.mma-clock.urgent {
+  border-color:rgba(255,126,145,.48);
+  background:rgba(255,81,113,.11);
+  color:#ff9eae;
+  animation:mma-clock-pulse 1.5s ease-in-out infinite;
+}
+.mma-clock.urgent b { color:#ffd8df; }
+@keyframes mma-clock-pulse {
+  50% { box-shadow:0 0 0 4px rgba(255,112,141,.08),0 0 24px rgba(255,84,112,.17); }
+}
+.mma-exam-introduction { border-bottom-color:rgba(162,182,237,.14); }
+.mma-exam-introduction h1 { color:#f3f5ff; }
+.mma-exam-introduction h1 em {
+  background:linear-gradient(95deg,#65d8f0,#8990ff 58%,#c49aff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.mma-exam-introduction p { color:#9aa9c7; }
+.mma-exam-introduction>div:last-child { border-left-color:rgba(162,182,237,.14); }
+.mma-exam-introduction>div:last-child b { color:#a8a5ff; }
+.mma-exam-introduction>div:last-child span { color:#8797b7; }
+.mma-exam-instructions {
+  border-color:rgba(90,202,225,.18);
+  background:rgba(42,160,194,.08);
+  color:#9eb6d0;
+}
+.mma-exam-instructions svg { color:#68d9ec; }
+.mma-question-jump {
+  border-color:rgba(163,182,235,.17);
+  background:rgba(12,20,43,.91);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+  backdrop-filter:blur(16px);
+}
+.mma-question-jump a {
+  border-color:rgba(154,174,227,.16);
+  background:rgba(255,255,255,.035);
+  color:#95a5c8;
+}
+.mma-question-jump a:hover { border-color:rgba(94,214,235,.65); color:#dffaff; }
+.mma-question-jump a.answered {
+  border-color:rgba(91,213,236,.38);
+  background:rgba(65,183,213,.13);
+  color:#8de8f4;
+}
+.mma-question-section { scroll-margin-top:130px; }
+.mma-section-heading { border-bottom-color:rgba(157,179,232,.17); }
+.mma-section-heading>div>span { color:#7f92b8; }
+.mma-section-heading h2 { color:#dfe7fb; }
+.mma-section-heading>small { color:#8092b3; }
+.mma-reference {
+  border-color:rgba(108,208,218,.22);
+  background:linear-gradient(115deg,rgba(41,126,155,.14),rgba(83,78,172,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.mma-reference-heading span { color:#63d2e3; }
+.mma-reference-heading b { color:#d5e7fa; }
+.mma-reference-item>span { color:#d5e1fc; }
+.mma-reference-item sub { color:#8ea2c6; }
+.mma-matrix { color:#f0f4ff; }
+.mma-matrix-bracket { border-top-color:#93a9d7; border-bottom-color:#93a9d7; }
+.mma-matrix-bracket.left { border-left-color:#93a9d7; }
+.mma-matrix-bracket.right { border-right-color:#93a9d7; }
+.mma-question-card {
+  border-color:rgba(153,176,232,.17);
+  border-radius:9px;
+  background:linear-gradient(135deg,rgba(20,30,58,.94),rgba(13,22,44,.96));
+  box-shadow:0 12px 34px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.mma-question-card:hover {
+  border-color:rgba(119,151,242,.33);
+  box-shadow:0 16px 42px rgba(0,0,0,.20),0 0 24px rgba(85,113,233,.06);
+}
+.mma-question-index {
+  border-color:rgba(123,149,234,.23);
+  background:rgba(111,115,240,.13);
+  color:#b0afff;
+}
+.mma-question-title>span { color:#8598bc; }
+.mma-question-title h3 { color:#e8edff; }
+.mma-point-label { color:#8191b2; }
+.mma-question-prompt { color:#d4def3; }
+.mma-equation-display {
+  border-color:rgba(156,179,233,.15);
+  background:rgba(6,13,30,.53);
+  color:#dce7ff;
+}
+.mma-option {
+  border-color:rgba(152,174,228,.16);
+  border-radius:7px;
+  background:rgba(7,14,31,.38);
+  color:#bdcbe4;
+  transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;
+}
+.mma-option:hover:not(:disabled) {
+  border-color:rgba(104,206,232,.55);
+  background:rgba(54,150,187,.11);
+  box-shadow:0 0 20px rgba(66,189,222,.08);
+  transform:translateY(-1px);
+}
+.mma-option.selected {
+  border-color:#8586ff;
+  background:rgba(108,104,235,.17);
+  box-shadow:0 0 0 2px rgba(121,116,255,.11),0 0 24px rgba(102,97,243,.10);
+  color:#f1f1ff;
+}
+.mma-option-letter {
+  background:rgba(135,153,203,.12);
+  color:#a9b8d9;
+}
+.mma-option.selected .mma-option-letter {
+  background:linear-gradient(145deg,#647cf1,#9474ee);
+  color:white;
+}
+.mma-options.matrix-options .mma-option { background:rgba(7,14,31,.52); }
+.mma-option.correct-answer {
+  border-color:rgba(92,223,166,.58);
+  background:rgba(45,169,123,.13);
+  color:#d2ffea;
+}
+.mma-option.correct-answer .mma-option-letter { background:rgba(63,191,139,.22); color:#9af4cc; }
+.mma-option.wrong-answer {
+  border-color:rgba(255,122,145,.62);
+  background:rgba(188,63,91,.16);
+  color:#ffdce3;
+}
+.mma-option.wrong-answer .mma-option-letter { background:rgba(205,83,108,.2); color:#ffb8c5; }
+.mma-option-check { color:#69e2ae; }
+.mma-option-cross { color:#ff899e; }
+.mma-explanation {
+  border-color:rgba(92,217,167,.22);
+  border-radius:7px;
+  background:rgba(41,145,109,.09);
+}
+.mma-explanation-heading b { color:#9decc2; }
+.mma-explanation-heading span { color:#88dcb4; }
+.mma-explanation>p { color:#b3cfc6; }
+.mma-explanation>p.mma-answer-note { color:#ffabb8; }
+.mma-review-chip { background:rgba(255,255,255,.03); }
+.mma-review-chip.correct { border-color:rgba(92,223,166,.28); background:rgba(45,169,123,.12); color:#8ceab9; }
+.mma-review-chip.wrong { border-color:rgba(255,126,145,.28); background:rgba(188,63,91,.12); color:#ffa8b8; }
+.mma-review-chip.missed { border-color:rgba(160,174,203,.2); background:rgba(130,145,179,.10); color:#a9b6ce; }
+.mma-review-toolbar b { color:#edf1ff; }
+.mma-review-toolbar span { color:#91a2c4; }
+.mma-review-toolbar>a { color:#8cddf0; }
+.mma-result-banner {
+  border-color:rgba(88,218,167,.26);
+  border-radius:10px;
+  background:
+    radial-gradient(ellipse at 94% 10%,rgba(80,207,181,.15),transparent 42%),
+    linear-gradient(120deg,rgba(24,99,86,.22),rgba(43,68,116,.24));
+  box-shadow:0 16px 50px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.mma-result-kicker { color:#8de7c3; }
+.mma-result-main strong { color:#d3ffec; }
+.mma-result-main strong small { color:#83d8b5; }
+.mma-result-main>div>span { color:#9cbdaf; }
+.mma-result-main>i { border-left-color:rgba(143,226,196,.22); }
+.mma-result-progress>div { background:rgba(171,223,197,.15); }
+.mma-result-progress>div>span { background:linear-gradient(90deg,#41c6a0,#66def0); box-shadow:0 0 16px rgba(84,221,181,.32); }
+.mma-result-progress small,.mma-result-banner>p { color:#9bb9ad; }
+.mma-result-banner>p { border-top-color:rgba(143,226,196,.15); }
+.mma-submit-bar,.mma-review-end {
+  border-color:rgba(154,177,230,.18);
+  border-radius:8px;
+  background:rgba(18,28,54,.92);
+  box-shadow:0 12px 32px rgba(0,0,0,.16);
+}
+.mma-submit-bar b,.mma-review-end b { color:#e7edff; }
+.mma-submit-bar span,.mma-review-end span { color:#8e9fbe; }
+.mma-review-end { border-color:rgba(89,213,174,.25); background:rgba(35,117,91,.14); }
+.mma-review-end>svg { color:#7ce3b5; }
+.mma-message-page { background-color:#080d1d; }
+.mma-message-card {
+  border-color:rgba(152,175,233,.2);
+  background:linear-gradient(145deg,rgba(24,34,65,.95),rgba(14,22,44,.96));
+  color:#edf2ff;
+}
+.mma-message-card h1 { color:#eff3ff; }
+.mma-message-card p { color:#9aaac8; }
+.mma-loading-spinner { border-color:rgba(150,167,226,.18); border-top-color:#6bd8ed; }
+.mma-error-symbol { background:rgba(204,79,109,.14); color:#ff9dad; }
+
+.mma-host-top-actions button,.mma-refresh-button {
+  border-color:rgba(157,179,232,.19);
+  background:rgba(255,255,255,.04);
+  color:#afbdd8;
+}
+.mma-host-top-actions button:hover,.mma-refresh-button:hover {
+  border-color:rgba(103,210,232,.45);
+  background:rgba(69,169,200,.10);
+  color:#e6fbff;
+}
+.mma-host-heading p { color:#9aabc9; }
+.mma-host-stats article {
+  border-color:rgba(157,179,232,.17);
+  border-radius:8px;
+  background:linear-gradient(140deg,rgba(24,35,67,.93),rgba(14,22,45,.94));
+  box-shadow:0 10px 30px rgba(0,0,0,.14);
+}
+.mma-host-stats article>span { color:#8297bd; }
+.mma-host-stats article>b { color:#c5c1ff; }
+.mma-host-stats article>small { color:#8799b7; }
+.mma-host-results {
+  border-color:rgba(157,179,232,.18);
+  border-radius:9px;
+  background:rgba(15,24,48,.95);
+  box-shadow:0 14px 40px rgba(0,0,0,.18);
+}
+.mma-host-results-head { border-bottom-color:rgba(157,179,232,.15); }
+.mma-host-results-head b { color:#e8eeff; }
+.mma-host-results-head small { color:#889bbb; }
+.mma-host-results-head input {
+  border-color:rgba(157,179,232,.2);
+  background:rgba(5,11,28,.55);
+  color:#e9efff;
+}
+.mma-host-results-head input::placeholder { color:#7384a7; }
+.mma-host-results-head input:focus { border-color:#69d2e8; }
+.mma-host-table th { background:rgba(116,136,200,.09); color:#8295ba; }
+.mma-host-table td { border-top-color:rgba(157,179,232,.11); color:#95a5c3; }
+.mma-host-table td>b,.mma-host-table td>strong { color:#e4ebff; }
+.mma-host-percent { background:rgba(81,205,165,.13); color:#8ce6ba; }
+.mma-host-view { color:#85d9ee; }
+.mma-host-review { border-top-color:rgba(157,179,232,.16); background:rgba(8,15,32,.55); }
+.mma-host-review>div:first-child { color:#e4ecff; }
+.mma-host-review>div:first-child span { color:#8de2bf; }
+.mma-host-review article { border-top-color:rgba(157,179,232,.12); }
+.mma-host-review article>b { color:#9aaaca; }
+.mma-host-review article>span { color:#83dcb3; }
+.mma-host-review article>small { color:#94a5c2; }
+.mma-host-empty { color:#8f9fbe; }
+.mma-host-error { color:#ff9eae; }
+.mma-host-privacy { color:#8b9bbb; }
+.mma-host-privacy svg { color:#67d9ec; }
+
+@media (max-width:760px) {
+  .mma-math-atmosphere span { opacity:.58; }
+  .mma-math-atmosphere span:nth-child(2n) { display:none; }
+  .mma-entry-copy h1 { text-shadow:0 10px 30px rgba(87,100,230,.2); }
+  .mma-question-card { background:linear-gradient(145deg,rgba(20,30,58,.97),rgba(13,22,44,.98)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mma-math-atmosphere span,.mma-math-atmosphere::before,.mma-math-atmosphere::after,.mma-clock.urgent {
+    animation:none !important;
+  }
+  .mma-primary-button,.mma-option,.mma-question-card { transition:none !important; }
+  .mma-primary-button::after { display:none; }
+}
